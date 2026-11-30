@@ -10,6 +10,7 @@ export function Navbar({ onDownloadClick }) {
     { label: 'Install Guide', href: '#install-guide' },
     { label: 'Performance', href: '#pricing' },
     { label: 'Contact', href: '#contact' },
+    { label: 'Donate ❤️', href: '#support-work' },
   ];
 
   const handleLinkClick = (e, href) => {

@@ -11,6 +11,7 @@ import { FaqAccordion } from './components/FaqAccordion';
 import { DownloadCenter } from './components/DownloadCenter';
 import { InstallGuide } from './components/InstallGuide';
 import { ContactSection } from './components/ContactSection';
+import { SupportSection } from './components/SupportSection';
 import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
 import { NotifyModal } from './components/NotifyModal';
@@ -72,7 +73,10 @@ export function App() {
         {/* 11. Contact Us & Customer Support */}
         <ContactSection />
 
-        {/* 12. Gradient Call To Action Banner */}
+        {/* 12. Support Our Work / Donation Section */}
+        <SupportSection />
+
+        {/* 13. Gradient Call To Action Banner */}
         <CtaBanner />
       </main>
 

@@ -124,6 +124,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#support-work" onClick={(e) => { e.preventDefault(); scrollTo('#support-work'); }}>
+                  Support Our Work (UPI)
+                </a>
+              </li>
+              <li>
                 <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); alert("Locco Mirror does not collect personal data. All screen mirroring is 100% offline point-to-point."); }}>
                   Privacy Policy
                 </a>
