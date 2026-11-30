@@ -27,7 +27,7 @@ export function CtaBanner() {
           <div className="cta-banner-text">
             <div className="cta-trust-pill">
               <ShieldCheck size={14} />
-              <span>v1.0.7 Signed Release • 100% Free Forever</span>
+              <span>v1.0.8 Signed Release • 100% Free Forever</span>
             </div>
             <h2 className="font-headline-lg cta-banner-title">
               Ready to Mirror Your Phone in 4K with Zero Lag?
@@ -39,9 +39,9 @@ export function CtaBanner() {
 
           <div className="cta-banner-actions">
             <a
-              href="/downloads/LoccoMirror_Setup_v1.0.7.exe"
-              download="LoccoMirror_Setup_v1.0.7.exe"
-              onClick={() => triggerDownload('windows', 'LoccoMirror_Setup_v1.0.7.exe')}
+              href="/downloads/LoccoMirror_Setup_v1.0.8.exe"
+              download="LoccoMirror_Setup_v1.0.8.exe"
+              onClick={() => triggerDownload('windows', 'LoccoMirror_Setup_v1.0.8.exe')}
               className="btn-cta-white"
             >
               <WindowsIcon size={18} color="#0052d1" />
