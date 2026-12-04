@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { ShieldCheck, CheckCircle2, Star, Download, Sparkles } from 'lucide-react';
 import { WindowsIcon, AndroidIcon } from './icons/PlatformIcons';
+import { trackDownload } from '../services/analyticsService';
 
 export function Hero({ onOpenNotifyModal }) {
   const [activeFps, setActiveFps] = useState(120);
@@ -12,6 +13,7 @@ export function Hero({ onOpenNotifyModal }) {
   const ANDROID_APK_URL = "/downloads/LoccoMirror.apk";
 
   const triggerConfetti = (platform, filename = '') => {
+    trackDownload({ platform, fileName: filename, location: 'hero' });
     window.gtag?.('event', 'download_click', {
       platform,
       file_name: filename,

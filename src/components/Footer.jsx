@@ -1,6 +1,7 @@
 import React from 'react';
+import { trackDownload } from '../services/analyticsService';
 
-export function Footer() {
+export function Footer({ onOpenAdmin }) {
   const scrollTo = (id) => {
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -14,7 +15,7 @@ export function Footer() {
             <div className="footer-brand-header">
               <img src="/logo.png" alt="Locco Mirror Logo" className="footer-logo-img" />
               <span className="font-headline-sm footer-logo-text">Locco Mirror</span>
-              <span className="navbar-badge">v2.4</span>
+              <span className="navbar-badge">v1.0.9</span>
             </div>
             <p className="font-body-sm footer-brand-desc">
               Ultra-low latency screen mirroring, remote control, and camera virtualization tool built for power users and creators.
@@ -66,7 +67,10 @@ export function Footer() {
                   href="/downloads/LoccoMirror_Setup_v1.0.9.exe"
                   download="LoccoMirror_Setup_v1.0.9.exe"
                   title="Download Locco Mirror 1-Click Windows Installer (.exe)"
-                  onClick={() => window.gtag?.('event', 'download_click', { platform: 'windows_exe', location: 'footer' })}
+                  onClick={() => {
+                    trackDownload({ platform: 'windows', fileName: 'LoccoMirror_Setup_v1.0.9.exe', location: 'footer' });
+                    window.gtag?.('event', 'download_click', { platform: 'windows_exe', location: 'footer' });
+                  }}
                 >
                   Windows 64-bit (.EXE)
                 </a>
@@ -76,7 +80,10 @@ export function Footer() {
                   href="/downloads/LoccoMirror_Setup_v1.0.9.zip"
                   download="LoccoMirror_Setup_v1.0.9.zip"
                   title="Download Locco Mirror Portable Archive (.zip)"
-                  onClick={() => window.gtag?.('event', 'download_click', { platform: 'windows_zip', location: 'footer' })}
+                  onClick={() => {
+                    trackDownload({ platform: 'windows_zip', fileName: 'LoccoMirror_Setup_v1.0.9.zip', location: 'footer' });
+                    window.gtag?.('event', 'download_click', { platform: 'windows_zip', location: 'footer' });
+                  }}
                 >
                   Windows Archive (.ZIP)
                 </a>
@@ -91,7 +98,10 @@ export function Footer() {
                   href="/downloads/LoccoMirror.apk"
                   download="LoccoMirror.apk"
                   title="Download Locco Mirror Android APK"
-                  onClick={() => window.gtag?.('event', 'download_click', { platform: 'android_apk', location: 'footer' })}
+                  onClick={() => {
+                    trackDownload({ platform: 'android', fileName: 'LoccoMirror.apk', location: 'footer' });
+                    window.gtag?.('event', 'download_click', { platform: 'android_apk', location: 'footer' });
+                  }}
                 >
                   Android APK (v1.0.9)
                 </a>
@@ -192,6 +202,16 @@ export function Footer() {
             </a>
             <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollTo('#pricing'); }}>
               Telemetry &amp; Privacy
+            </a>
+            <a
+              href="#admin"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onOpenAdmin) onOpenAdmin();
+                else window.location.hash = 'admin';
+              }}
+            >
+              Admin Analytics
             </a>
           </div>
         </div>

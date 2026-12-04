@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -15,12 +15,59 @@ import { SupportSection } from './components/SupportSection';
 import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
 import { NotifyModal } from './components/NotifyModal';
+import { WebsiteAdminPanel } from './components/WebsiteAdminPanel';
+import { trackPageView } from './services/analyticsService';
+
+function checkIsAdminRoute() {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  const search = new URLSearchParams(window.location.search);
+  return path === '/admin' || path.startsWith('/admin/') || hash === '#admin' || search.get('admin') === '1';
+}
 
 export function App() {
+  const [isAdminRoute, setIsAdminRoute] = useState(checkIsAdminRoute);
   const [notifyModal, setNotifyModal] = useState({
     isOpen: false,
     platform: '',
   });
+
+  useEffect(() => {
+    const syncRoute = () => setIsAdminRoute(checkIsAdminRoute());
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isAdminRoute) {
+      trackPageView();
+    }
+  }, [isAdminRoute]);
+
+  const handleOpenAdmin = () => {
+    if (typeof window !== 'undefined') {
+      window.location.hash = 'admin';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    setIsAdminRoute(true);
+  };
+
+  const handleBackToSite = () => {
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname.toLowerCase().startsWith('/admin')) {
+        window.history.pushState({}, '', '/');
+      } else {
+        window.location.hash = '';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    setIsAdminRoute(false);
+  };
 
   const handleOpenNotifyModal = (platformName) => {
     setNotifyModal({
@@ -35,6 +82,10 @@ export function App() {
       isOpen: false,
     }));
   };
+
+  if (isAdminRoute) {
+    return <WebsiteAdminPanel onBackToSite={handleBackToSite} />;
+  }
 
   return (
     <div className="app-root">
@@ -81,7 +132,7 @@ export function App() {
       </main>
 
       {/* 11. Footer */}
-      <Footer />
+      <Footer onOpenAdmin={handleOpenAdmin} />
 
       {/* 12. Notification Modal for Coming Soon Platforms */}
       <NotifyModal

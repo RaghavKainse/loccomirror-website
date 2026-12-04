@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
+import { trackDownload } from '../services/analyticsService';
 import { 
   QrCode, 
   ShieldCheck, 
@@ -44,6 +45,7 @@ export function Downloads({ onOpenNotifyModal }) {
   const ANDROID_CLOUD_URL = "https://github.com/RaghavKainse/screenmirrorLoco/releases/download/v1.0.9/LoccoMirror.apk";
 
   const handleDownload = (platform, filename) => {
+    trackDownload({ platform, fileName: filename, location: 'downloads_legacy' });
     window.gtag?.('event', 'download_click', {
       platform,
       file_name: filename,

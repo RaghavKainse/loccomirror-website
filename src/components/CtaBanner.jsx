@@ -2,9 +2,11 @@ import React from 'react';
 import confetti from 'canvas-confetti';
 import { WindowsIcon, AndroidIcon } from './icons/PlatformIcons';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { trackDownload } from '../services/analyticsService';
 
 export function CtaBanner() {
   const triggerDownload = (platform, filename) => {
+    trackDownload({ platform, fileName: filename, location: 'bottom_cta' });
     window.gtag?.('event', 'download_click', {
       platform,
       file_name: filename,
