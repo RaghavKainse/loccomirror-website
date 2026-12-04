@@ -63,8 +63,8 @@ export function Footer() {
             <ul className="footer-link-list">
               <li>
                 <a
-                  href="/downloads/LoccoMirror_Setup_v1.0.8.exe"
-                  download="LoccoMirror_Setup_v1.0.8.exe"
+                  href="/downloads/LoccoMirror_Setup_v1.0.9.exe"
+                  download="LoccoMirror_Setup_v1.0.9.exe"
                   title="Download Locco Mirror 1-Click Windows Installer (.exe)"
                   onClick={() => window.gtag?.('event', 'download_click', { platform: 'windows_exe', location: 'footer' })}
                 >
@@ -73,8 +73,8 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="/downloads/LoccoMirror_Setup_v1.0.8.zip"
-                  download="LoccoMirror_Setup_v1.0.8.zip"
+                  href="/downloads/LoccoMirror_Setup_v1.0.9.zip"
+                  download="LoccoMirror_Setup_v1.0.9.zip"
                   title="Download Locco Mirror Portable Archive (.zip)"
                   onClick={() => window.gtag?.('event', 'download_click', { platform: 'windows_zip', location: 'footer' })}
                 >
@@ -93,7 +93,7 @@ export function Footer() {
                   title="Download Locco Mirror Android APK"
                   onClick={() => window.gtag?.('event', 'download_click', { platform: 'android_apk', location: 'footer' })}
                 >
-                  Android APK (v1.0.8)
+                  Android APK (v1.0.9)
                 </a>
               </li>
               <li>

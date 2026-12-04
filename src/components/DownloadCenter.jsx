@@ -46,12 +46,12 @@ export function DownloadCenter({ onOpenNotifyModal }) {
   const [downloadToast, setDownloadToast] = useState(null);
 
   // Exact file paths for direct download
-  const WINDOWS_EXE_URL = "/downloads/LoccoMirror_Setup_v1.0.8.exe";
-  const WINDOWS_ZIP_URL = "/downloads/LoccoMirror_Setup_v1.0.8.zip";
+  const WINDOWS_EXE_URL = "/downloads/LoccoMirror_Setup_v1.0.9.exe";
+  const WINDOWS_ZIP_URL = "/downloads/LoccoMirror_Setup_v1.0.9.zip";
   const ANDROID_APK_URL = "/downloads/LoccoMirror.apk";
   const ANDROID_DIRECT_LINK = typeof window !== 'undefined' 
     ? `${window.location.origin}/downloads/LoccoMirror.apk`
-    : "https://github.com/RaghavKainse/loccomirror/releases/download/v1.0.8/LoccoMirror.apk";
+    : "https://github.com/RaghavKainse/loccomirror/releases/download/v1.0.9/LoccoMirror.apk";
 
   const handleDownload = (platform, filename, size) => {
     window.gtag?.('event', 'download_click', {
@@ -172,8 +172,8 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                   {/* Windows 64-bit Button (1-Click Signed .EXE) */}
                   <a
                     href={WINDOWS_EXE_URL}
-                    download="LoccoMirror_Setup_v1.0.8.exe"
-                    onClick={() => handleDownload('windows', 'LoccoMirror_Setup_v1.0.8.exe', '19.1 MB')}
+                    download="LoccoMirror_Setup_v1.0.9.exe"
+                    onClick={() => handleDownload('windows', 'LoccoMirror_Setup_v1.0.9.exe', '13.8 MB')}
                     className="douwan-platform-btn btn-windows"
                     title="Download Locco Mirror 1-Click Installer for Windows 11 / 10 (.exe)"
                   >
@@ -182,10 +182,10 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                     </div>
                     <div className="btn-label-group">
                       <div className="btn-main-label">
-                        Windows 64-bit (.EXE) <span className="btn-version-pill">v1.0.8</span>
+                        Windows 64-bit (.EXE) <span className="btn-version-pill">v1.0.9</span>
                       </div>
                       <div className="btn-sub-label">
-                        1-Click Signed Setup • 19.1 MB •{' '}
+                        1-Click Signed Setup • 13.8 MB •{' '}
                         <span style={{ textDecoration: 'underline' }}>Direct Install</span>
                       </div>
                     </div>
@@ -197,8 +197,8 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                   {/* Windows .ZIP Alternative (For restricted networks) */}
                   <a
                     href={WINDOWS_ZIP_URL}
-                    download="LoccoMirror_Setup_v1.0.8.zip"
-                    onClick={() => handleDownload('windows_zip', 'LoccoMirror_Setup_v1.0.8.zip', '18.6 MB')}
+                    download="LoccoMirror_Setup_v1.0.9.zip"
+                    onClick={() => handleDownload('windows_zip', 'LoccoMirror_Setup_v1.0.9.zip', '13.3 MB')}
                     className="douwan-platform-btn btn-macos"
                     style={{ opacity: 0.92 }}
                     title="Alternative compressed .ZIP package for corporate/school firewalls"
@@ -211,7 +211,7 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                         Windows Archive (.ZIP) <span className="btn-version-pill">Alt</span>
                       </div>
                       <div className="btn-sub-label">
-                        18.6 MB • Same Signed Setup Inside ZIP
+                        13.3 MB • Same Signed Setup Inside ZIP
                       </div>
                     </div>
                     <div className="btn-download-action">
@@ -266,7 +266,7 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                     </div>
                     <div className="btn-label-group">
                       <div className="btn-main-label">
-                        Android Apk <span className="btn-version-pill">v1.0.8</span>
+                        Android Apk <span className="btn-version-pill">v1.0.9</span>
                       </div>
                       <div className="btn-sub-label">
                         Direct APK (14.2 MB) • Android 6.0+

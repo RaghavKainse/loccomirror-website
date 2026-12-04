@@ -7,8 +7,8 @@ export function Hero({ onOpenNotifyModal }) {
   const [activeFps, setActiveFps] = useState(120);
   const [copiedPcLink, setCopiedPcLink] = useState(false);
 
-  const WINDOWS_EXE_URL = "/downloads/LoccoMirror_Setup_v1.0.8.exe";
-  const WINDOWS_ZIP_URL = "/downloads/LoccoMirror_Setup_v1.0.8.zip";
+  const WINDOWS_EXE_URL = "/downloads/LoccoMirror_Setup_v1.0.9.exe";
+  const WINDOWS_ZIP_URL = "/downloads/LoccoMirror_Setup_v1.0.9.zip";
   const ANDROID_APK_URL = "/downloads/LoccoMirror.apk";
 
   const triggerConfetti = (platform, filename = '') => {
@@ -31,7 +31,7 @@ export function Hero({ onOpenNotifyModal }) {
   const handleCopyPcLink = () => {
     const url = typeof window !== 'undefined'
       ? `${window.location.origin}${WINDOWS_EXE_URL}`
-      : 'https://www.loccomirror.in/downloads/LoccoMirror_Setup_v1.0.8.exe';
+      : 'https://www.loccomirror.in/downloads/LoccoMirror_Setup_v1.0.9.exe';
     navigator.clipboard?.writeText(url);
     window.gtag?.('event', 'copy_pc_link', { location: 'hero' });
     setCopiedPcLink(true);
@@ -72,9 +72,9 @@ export function Hero({ onOpenNotifyModal }) {
               {/* Windows 64-bit 1-Click Installer */}
               <a
                 href={WINDOWS_EXE_URL}
-                download="LoccoMirror_Setup_v1.0.8.exe"
+                download="LoccoMirror_Setup_v1.0.9.exe"
                 className="hero-simple-btn btn-win-simple"
-                onClick={() => triggerConfetti('windows', 'LoccoMirror_Setup_v1.0.8.exe')}
+                onClick={() => triggerConfetti('windows', 'LoccoMirror_Setup_v1.0.9.exe')}
                 title="Download 1-Click Signed Windows Installer (.exe)"
               >
                 <WindowsIcon size={20} color="#ffffff" />
@@ -98,7 +98,7 @@ export function Hero({ onOpenNotifyModal }) {
 
             {/* Micro Details + Quick Secondary Options */}
             <div className="hero-file-meta">
-              <span>Windows 11 / 10 (v1.0.8 • 19.1 MB)</span>
+              <span>Windows 11 / 10 (v1.0.9 • 13.8 MB)</span>
               <span className="meta-sep">•</span>
               <span>Android 6.0+ (14.2 MB)</span>
               <span className="meta-sep">•</span>
@@ -106,8 +106,8 @@ export function Hero({ onOpenNotifyModal }) {
               <span className="meta-sep">•</span>
               <a
                 href={WINDOWS_ZIP_URL}
-                download="LoccoMirror_Setup_v1.0.8.zip"
-                onClick={() => triggerConfetti('windows_zip', 'LoccoMirror_Setup_v1.0.8.zip')}
+                download="LoccoMirror_Setup_v1.0.9.zip"
+                onClick={() => triggerConfetti('windows_zip', 'LoccoMirror_Setup_v1.0.9.zip')}
                 style={{ color: '#0052d1', fontWeight: 600, textDecoration: 'underline' }}
               >
                 .ZIP Archive
