@@ -12,8 +12,14 @@ import {
   Eye,
   BarChart3,
   AlertCircle,
+  MessageCircle,
+  Send,
+  Phone,
+  ShieldCheck,
+  Inbox,
 } from 'lucide-react';
 import { fetchWebsiteAnalytics } from '../services/analyticsService';
+import { WebsiteChatService } from '../services/chatService';
 import './WebsiteAdmin.css';
 
 const VALID_PASSCODES = new Set(['87086', 'admin87086', 'admin']);
@@ -62,9 +68,24 @@ export function WebsiteAdminPanel({ onBackToSite }) {
   const [pinError, setPinError] = useState('');
 
   const [range, setRange] = useState('30d');
+  const [adminTab, setAdminTab] = useState('analytics'); // 'analytics' | 'chats'
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Live Support Chat Inbox State
+  const [chatThreads, setChatThreads] = useState([]);
+  const [totalChatUnread, setTotalChatUnread] = useState(0);
+  const [selectedThread, setSelectedThread] = useState('');
+  const [chatMessages, setChatMessages] = useState([]);
+  const [loadingChats, setLoadingChats] = useState(false);
+  const [chatError, setChatError] = useState('');
+  const [replyDraft, setReplyDraft] = useState('');
+  const [sendingReply, setSendingReply] = useState(false);
+  const selectedThreadRef = React.useRef('');
+  useEffect(() => {
+    selectedThreadRef.current = selectedThread;
+  }, [selectedThread]);
 
   const loadAnalytics = useCallback(
     async (silent = false) => {
@@ -83,17 +104,95 @@ export function WebsiteAdminPanel({ onBackToSite }) {
     [storedPin, range]
   );
 
+  const loadChatThreads = useCallback(
+    async (silent = false) => {
+      if (!storedPin) return;
+      if (!silent) setLoadingChats(true);
+      try {
+        const res = await WebsiteChatService.getAdminThreads(storedPin);
+        const list = Array.isArray(res.threads) ? res.threads : [];
+        setChatThreads(list);
+        setTotalChatUnread(Number(res.totalUnread || 0));
+        setChatError('');
+        if (!selectedThreadRef.current && list.length > 0) {
+          setSelectedThread(list[0].threadEmail);
+        }
+      } catch (err) {
+        if (!silent) setChatError(err.message || 'Unable to load chats');
+      } finally {
+        if (!silent) setLoadingChats(false);
+      }
+    },
+    [storedPin]
+  );
+
+  const loadThreadMessages = useCallback(
+    async (threadEmail) => {
+      if (!storedPin || !threadEmail) return;
+      try {
+        const res = await WebsiteChatService.getAdminThreadMessages(threadEmail, storedPin);
+        setChatMessages(Array.isArray(res.messages) ? res.messages : []);
+        setChatThreads((prev) =>
+          prev.map((t) => (t.threadEmail === threadEmail ? { ...t, unreadCount: 0 } : t))
+        );
+      } catch (err) {
+        setChatError(err.message || 'Unable to load conversation');
+      }
+    },
+    [storedPin]
+  );
+
   useEffect(() => {
     if (storedPin) {
       loadAnalytics(false);
+      loadChatThreads(false);
     }
-  }, [storedPin, loadAnalytics]);
+  }, [storedPin, loadAnalytics, loadChatThreads]);
+
+  useEffect(() => {
+    if (selectedThread && adminTab === 'chats') {
+      loadThreadMessages(selectedThread);
+    }
+  }, [selectedThread, adminTab, loadThreadMessages]);
 
   useEffect(() => {
     if (!storedPin) return;
-    const id = setInterval(() => loadAnalytics(true), 20000);
+    const id = setInterval(() => {
+      loadAnalytics(true);
+      loadChatThreads(true);
+      if (adminTab === 'chats' && selectedThreadRef.current) {
+        loadThreadMessages(selectedThreadRef.current);
+      }
+    }, 6000);
     return () => clearInterval(id);
-  }, [storedPin, loadAnalytics]);
+  }, [storedPin, adminTab, loadAnalytics, loadChatThreads, loadThreadMessages]);
+
+  const activeChatThread = chatThreads.find((t) => t.threadEmail === selectedThread);
+
+  const handleSendAdminReply = async () => {
+    const clean = replyDraft.trim();
+    if (!clean || !selectedThread || sendingReply || !storedPin) return;
+    setSendingReply(true);
+    try {
+      const res = await WebsiteChatService.sendAdminReply({
+        threadEmail: selectedThread,
+        userName: activeChatThread?.userName || selectedThread.split('@')[0],
+        userPhone: activeChatThread?.userPhone || '',
+        source: activeChatThread?.source || 'website',
+        passcode: storedPin,
+        message: clean,
+      });
+      if (res?.message) {
+        setChatMessages((prev) => [...prev, res.message]);
+      }
+      setReplyDraft('');
+      loadChatThreads(true);
+    } catch (err) {
+      setChatError(err.message || 'Failed to send reply');
+    } finally {
+      setSendingReply(false);
+    }
+  };
 
   const handleUnlock = (e) => {
     e.preventDefault();
@@ -218,37 +317,63 @@ export function WebsiteAdminPanel({ onBackToSite }) {
           </div>
 
           <div className="wadmin-actions">
-            <div className="wadmin-range-tabs">
-              {[
-                { id: '7d', label: '7D' },
-                { id: '30d', label: '30D' },
-                { id: '90d', label: '90D' },
-                { id: 'all', label: 'All' },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setRange(item.id)}
-                  className={`wadmin-range-btn ${range === item.id ? 'active' : ''}`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <div className="wadmin-mode-tabs">
+              <button
+                type="button"
+                onClick={() => setAdminTab('analytics')}
+                className={`wadmin-mode-btn ${adminTab === 'analytics' ? 'active' : ''}`}
+              >
+                <BarChart3 size={14} />
+                <span>Analytics</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAdminTab('chats')}
+                className={`wadmin-mode-btn ${adminTab === 'chats' ? 'active' : ''}`}
+              >
+                <MessageCircle size={14} />
+                <span>Live Chats</span>
+                {totalChatUnread > 0 && (
+                  <span className="wadmin-unread-pill">{totalChatUnread}</span>
+                )}
+              </button>
             </div>
+
+            {adminTab === 'analytics' && (
+              <div className="wadmin-range-tabs">
+                {[
+                  { id: '7d', label: '7D' },
+                  { id: '30d', label: '30D' },
+                  { id: '90d', label: '90D' },
+                  { id: 'all', label: 'All' },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setRange(item.id)}
+                    className={`wadmin-range-btn ${range === item.id ? 'active' : ''}`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
 
             <button
               type="button"
-              onClick={() => loadAnalytics(false)}
+              onClick={() => (adminTab === 'chats' ? loadChatThreads(false) : loadAnalytics(false))}
               className="wadmin-btn wadmin-btn-icon"
-              title="Refresh analytics"
+              title="Refresh"
             >
-              <RefreshCw size={15} className={loading ? 'wadmin-spin' : ''} />
+              <RefreshCw size={15} className={(adminTab === 'chats' ? loadingChats : loading) ? 'wadmin-spin' : ''} />
             </button>
 
-            <button type="button" onClick={handleExportCsv} className="wadmin-btn wadmin-btn-primary">
-              <Download size={14} />
-              <span>Export CSV</span>
-            </button>
+            {adminTab === 'analytics' && (
+              <button type="button" onClick={handleExportCsv} className="wadmin-btn wadmin-btn-primary">
+                <Download size={14} />
+                <span>Export CSV</span>
+              </button>
+            )}
 
             <button type="button" onClick={onBackToSite} className="wadmin-btn">
               <ArrowLeft size={14} />
@@ -266,6 +391,137 @@ export function WebsiteAdminPanel({ onBackToSite }) {
           </div>
         </header>
 
+        {adminTab === 'chats' && (
+          <section className="wadmin-chat-grid">
+            {/* Left Thread List */}
+            <div className="wadmin-card wadmin-chat-sidebar">
+              <div className="wadmin-card-head">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Inbox size={17} color="#6d28d9" />
+                  <h3 className="wadmin-card-title">Visitors &amp; Leads ({chatThreads.length})</h3>
+                </div>
+              </div>
+              {chatError && (
+                <div className="wadmin-error-banner" style={{ marginBottom: 12 }}>
+                  <span>{chatError}</span>
+                </div>
+              )}
+              <div className="wadmin-thread-list">
+                {chatThreads.length === 0 ? (
+                  <p className="wadmin-card-sub" style={{ padding: '20px 6px', textAlign: 'center' }}>
+                    No live chats yet. Visitors entering Name &amp; Phone in Website Live Chat appear here.
+                  </p>
+                ) : (
+                  chatThreads.map((t) => {
+                    const active = t.threadEmail === selectedThread;
+                    return (
+                      <button
+                        key={t.threadEmail}
+                        type="button"
+                        onClick={() => setSelectedThread(t.threadEmail)}
+                        className={`wadmin-thread-item ${active ? 'active' : ''}`}
+                      >
+                        <div className="wadmin-thread-top">
+                          <span className="wadmin-thread-name">{t.userName || t.threadEmail}</span>
+                          {t.unreadCount > 0 && (
+                            <span className="wadmin-unread-pill">{t.unreadCount}</span>
+                          )}
+                        </div>
+                        {t.userPhone && (
+                          <div className="wadmin-thread-phone">
+                            <Phone size={11} />
+                            <span>{t.userPhone}</span>
+                          </div>
+                        )}
+                        <div className="wadmin-thread-preview">
+                          {t.lastSenderRole === 'admin' ? 'You: ' : ''}
+                          {t.lastMessage}
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            {/* Right Active Conversation */}
+            <div className="wadmin-card wadmin-chat-main">
+              {!selectedThread ? (
+                <div style={{ padding: 48, textAlign: 'center', color: '#565866' }}>
+                  Select a visitor conversation on the left to reply live.
+                </div>
+              ) : (
+                <>
+                  <div className="wadmin-chat-head">
+                    <div>
+                      <h3 className="wadmin-card-title">
+                        {activeChatThread?.userName || selectedThread}
+                      </h3>
+                      <p className="wadmin-card-sub">
+                        {activeChatThread?.userPhone ? `Phone: ${activeChatThread.userPhone} • ` : ''}
+                        {selectedThread}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="wadmin-chat-messages">
+                    {chatMessages.map((msg, i) => {
+                      const isAdmin = msg.senderRole === 'admin';
+                      return (
+                        <div
+                          key={msg._id || i}
+                          className={`wadmin-chat-msg ${isAdmin ? 'is-admin' : 'is-user'}`}
+                        >
+                          <div className="wadmin-chat-msg-meta">
+                            {isAdmin ? (
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#6d28d9', fontWeight: 700 }}>
+                                <ShieldCheck size={12} /> You (Admin)
+                              </span>
+                            ) : (
+                              <span>{activeChatThread?.userName || 'Visitor'}</span>
+                            )}
+                            <span>• {formatRelative(msg.createdAt)}</span>
+                          </div>
+                          <div className={`wadmin-chat-bubble ${isAdmin ? 'is-admin' : 'is-user'}`}>
+                            {msg.message}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="wadmin-chat-reply-bar">
+                    <textarea
+                      rows={1}
+                      value={replyDraft}
+                      onChange={(e) => setReplyDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                          e.preventDefault();
+                          handleSendAdminReply();
+                        }
+                      }}
+                      placeholder={`Reply to ${activeChatThread?.userName || 'visitor'}... (Enter to send)`}
+                      className="wadmin-chat-input"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleSendAdminReply}
+                      disabled={!replyDraft.trim() || sendingReply}
+                      className="wadmin-btn wadmin-btn-primary"
+                    >
+                      <Send size={14} />
+                      <span>{sendingReply ? 'Sending...' : 'Reply'}</span>
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        )}
+
+        {adminTab === 'analytics' && (
+          <>
         {error && (
           <div className="wadmin-error-banner">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
@@ -520,6 +776,8 @@ export function WebsiteAdminPanel({ onBackToSite }) {
             </table>
           </div>
         </section>
+          </>
+        )}
       </div>
     </div>
   );

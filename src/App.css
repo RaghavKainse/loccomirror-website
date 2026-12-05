@@ -4858,4 +4858,518 @@
   }
 }
 
+/* ==========================================================================
+   WEBSITE LIVE CHAT WIDGET (NAME + PHONE LEAD CAPTURE + REALTIME SUPPORT)
+   ========================================================================== */
+.btn-contact-livechat {
+  flex: 1;
+  min-width: 170px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13.5px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-contact-livechat:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.36);
+}
+
+.webchat-launcher-wrap {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 980;
+}
+
+.webchat-launcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, #0052d1 0%, #6000d9 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(0, 82, 209, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.webchat-launcher-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(96, 0, 217, 0.44);
+}
+
+.webchat-launcher-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: pingDot 1.8s infinite;
+}
+
+.webchat-launcher-badge {
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.webchat-drawer {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 376px;
+  max-width: calc(100vw - 24px);
+  height: 520px;
+  max-height: calc(100vh - 88px);
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(13, 27, 53, 0.12);
+  box-shadow: 0 24px 60px rgba(13, 27, 53, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1050;
+  animation: slideUpToast 0.22s ease-out;
+}
+
+.webchat-header {
+  background: linear-gradient(135deg, #0d1b35 0%, #0052d1 65%, #6000d9 100%);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.webchat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.webchat-avatar-box {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.webchat-avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.webchat-online-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #0d1b35;
+}
+
+.webchat-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.webchat-subtitle {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 2px 0 0;
+}
+
+.webchat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.webchat-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.webchat-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.webchat-gate-body {
+  padding: 18px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.webchat-gate-banner {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.webchat-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.webchat-field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.webchat-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.webchat-input-icon {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.webchat-input {
+  width: 100%;
+  padding: 11px 12px 11px 36px;
+  border-radius: 12px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+}
+
+.webchat-input:focus {
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 82, 209, 0.12);
+}
+
+.webchat-error-box {
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.webchat-start-btn {
+  margin-top: 4px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #0052d1 0%, #1769ff 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 82, 209, 0.28);
+}
+
+.webchat-privacy-note {
+  font-size: 11.5px;
+  color: var(--on-surface-variant);
+  text-align: center;
+  margin-top: auto;
+}
+
+.webchat-user-bar {
+  padding: 9px 14px;
+  background: var(--surface-container-low);
+  border-bottom: 1px solid rgba(13, 27, 53, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.webchat-user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.webchat-user-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.webchat-user-phone {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.webchat-change-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 27, 53, 0.14);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+
+.webchat-messages-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.webchat-empty-state {
+  margin: auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px;
+}
+
+.webchat-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary-fixed);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.webchat-empty-state h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.webchat-empty-state p {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+
+.webchat-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.webchat-quick-chip {
+  padding: 6px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 82, 209, 0.2);
+  background: #eff6ff;
+  color: #0052d1;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.webchat-quick-chip:hover {
+  background: #dbeafe;
+}
+
+.webchat-msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 84%;
+}
+
+.webchat-msg-row.is-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.webchat-msg-row.is-admin {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.webchat-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #64748b;
+  margin-bottom: 3px;
+}
+
+.webchat-admin-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #059669;
+  font-weight: 700;
+}
+
+.webchat-msg-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+}
+
+.webchat-msg-bubble {
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.webchat-msg-bubble.is-user {
+  background: linear-gradient(135deg, #0052d1 0%, #1769ff 100%);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.webchat-msg-bubble.is-admin {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid rgba(13, 27, 53, 0.08);
+  border-bottom-left-radius: 4px;
+}
+
+.webchat-inline-error {
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 11.5px;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+.webchat-composer {
+  padding: 10px 12px;
+  border-top: 1px solid rgba(13, 27, 53, 0.08);
+  background: #ffffff;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.webchat-textarea {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  font-size: 13px;
+  font-family: inherit;
+  resize: none;
+  max-height: 80px;
+  outline: none;
+}
+
+.webchat-textarea:focus {
+  background: #ffffff;
+  border-color: var(--primary);
+}
+
+.webchat-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: none;
+  background: #0052d1;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.webchat-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1260px) {
+  .webchat-launcher-wrap {
+    bottom: 84px;
+    right: 16px;
+  }
+}
+
+
 

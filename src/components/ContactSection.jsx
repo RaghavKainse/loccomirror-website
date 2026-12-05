@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, Headphones, Copy, Check, Send, Sparkles, Clock, ShieldCheck, MessageSquare } from 'lucide-react';
+import { Mail, Headphones, Copy, Check, Send, Sparkles, Clock, MessageSquare, MessageCircle } from 'lucide-react';
 
-export function ContactSection() {
+export function ContactSection({ onOpenLiveChat }) {
   const [copiedType, setCopiedType] = useState(null);
 
   const copyToClipboard = (text, type) => {
@@ -79,6 +79,16 @@ export function ContactSection() {
 
             {/* Action Buttons */}
             <div className="contact-card-actions">
+              <button
+                type="button"
+                className="btn-contact-livechat"
+                onClick={() => onOpenLiveChat && onOpenLiveChat()}
+                title="Open instant Live Chat right on the website"
+              >
+                <MessageCircle size={16} />
+                <span>Start Website Live Chat</span>
+              </button>
+
               <a
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=support.loccomirror@gmail.com&su=Locco%20Mirror%20Support%20Request"
                 target="_blank"

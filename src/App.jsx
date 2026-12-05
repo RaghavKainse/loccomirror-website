@@ -20,6 +20,7 @@ import { Footer } from './components/Footer';
 import { NotifyModal } from './components/NotifyModal';
 import { FloatingDownloadBar } from './components/FloatingDownloadBar';
 import { PostDownloadModal } from './components/PostDownloadModal';
+import { WebsiteLiveChat } from './components/WebsiteLiveChat';
 import { WebsiteAdminPanel } from './components/WebsiteAdminPanel';
 import { trackPageView } from './services/analyticsService';
 
@@ -38,6 +39,7 @@ export function App() {
     platform: '',
   });
   const [downloadedFileInfo, setDownloadedFileInfo] = useState(null);
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   useEffect(() => {
     const syncRoute = () => setIsAdminRoute(checkIsAdminRoute());
@@ -144,7 +146,7 @@ export function App() {
         <FaqAccordion />
 
         {/* 14. Contact Us & Customer Support */}
-        <ContactSection />
+        <ContactSection onOpenLiveChat={() => setIsChatOpen(true)} />
 
         {/* 15. Support Our Work / Donation Section */}
         <SupportSection />
@@ -158,6 +160,9 @@ export function App() {
 
       {/* Sticky Bottom Quick-Download Dock (appears while scrolling) */}
       <FloatingDownloadBar onDownloadStarted={handleDownloadStarted} />
+
+      {/* Live Website Chat Widget (Name + Phone -> Live Support) */}
+      <WebsiteLiveChat isOpen={isChatOpen} onOpenChange={setIsChatOpen} />
 
       {/* Guided Post-Download Assistant Modal */}
       <PostDownloadModal

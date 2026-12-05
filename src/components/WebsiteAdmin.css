@@ -557,3 +557,200 @@
   to { transform: rotate(360deg); }
 }
 
+/* Live Chat Admin Inbox */
+.wadmin-mode-tabs {
+  display: inline-flex;
+  background: #f2f2f6;
+  border: 1px solid #d1d3de;
+  padding: 3px;
+  border-radius: 9999px;
+  gap: 3px;
+}
+
+.wadmin-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #3f414d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wadmin-mode-btn.active {
+  background: #0d0d0f;
+  color: #ffffff;
+}
+
+.wadmin-unread-pill {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 9999px;
+}
+
+.wadmin-chat-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 18px;
+  min-height: 540px;
+}
+
+.wadmin-chat-sidebar,
+.wadmin-chat-main {
+  display: flex;
+  flex-direction: column;
+  max-height: 600px;
+}
+
+.wadmin-thread-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wadmin-thread-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #e4e5ec;
+  background: #f8f9fc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wadmin-thread-item.active {
+  background: #f3e8ff;
+  border-color: #a855f7;
+}
+
+.wadmin-thread-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wadmin-thread-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0d0d0f;
+}
+
+.wadmin-thread-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #6d28d9;
+}
+
+.wadmin-thread-preview {
+  font-size: 12px;
+  color: #565866;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wadmin-chat-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e4e5ec;
+  margin-bottom: 12px;
+}
+
+.wadmin-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.wadmin-chat-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 78%;
+}
+
+.wadmin-chat-msg.is-admin {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.wadmin-chat-msg.is-user {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.wadmin-chat-msg-meta {
+  font-size: 11px;
+  color: #565866;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wadmin-chat-bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wadmin-chat-bubble.is-admin {
+  background: #e9d5ff;
+  color: #2e1065;
+  border-bottom-right-radius: 4px;
+}
+
+.wadmin-chat-bubble.is-user {
+  background: #f2f2f6;
+  color: #0d0d0f;
+  border-bottom-left-radius: 4px;
+}
+
+.wadmin-chat-reply-bar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e4e5ec;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.wadmin-chat-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid #d1d3de;
+  background: #f8f9fc;
+  font-size: 13px;
+  resize: none;
+  font-family: inherit;
+}
+
+@media (max-width: 860px) {
+  .wadmin-chat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
