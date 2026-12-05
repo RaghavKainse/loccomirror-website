@@ -1,380 +1,245 @@
 import React, { useState } from 'react';
-import { 
-  Cable, 
-  Zap, 
-  Terminal, 
-  Smartphone, 
-  Monitor, 
+import {
+  Cable,
+  Zap,
+  Terminal,
+  Smartphone,
+  Monitor,
   Sparkles,
-  Info
+  Info,
+  Wifi,
+  Search,
+  ShieldCheck,
+  Volume2,
 } from 'lucide-react';
 
 export function UserGuide() {
-  const [activeGuide, setActiveGuide] = useState('direct_usb'); // 'direct_usb' | 'usb_debugging'
+  const [activeGuide, setActiveGuide] = useState('wifi_5ms'); // 'wifi_5ms' | 'direct_usb' | 'usb_debugging'
 
   return (
-    <section id="user-guide" style={{ padding: '80px 0', background: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
-      <div className="app-container" style={{ maxWidth: '1060px' }}>
-        
-        {/* Simple Header */}
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div className="badge badge-blue" style={{ marginBottom: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <Sparkles size={14} />
-            <span>Easy Setup</span>
-          </div>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.4rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', marginBottom: '10px' }}>
-            How to Connect in 3 Simple Steps
+    <section className="user-guide-section" id="user-guide">
+      <div className="container-max user-guide-container">
+        {/* Header */}
+        <div className="section-header-center">
+          <span className="section-pill-tag">
+            <Sparkles size={14} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 6 }} />
+            Quick 30-Second Setup
+          </span>
+          <h2 className="font-headline-lg section-title">
+            How to Connect via 5ms Wi-Fi or Direct USB
           </h2>
-          <p style={{ color: '#64748b', fontSize: '1.05rem', margin: 0 }}>
-            Connect your phone to your PC in under 30 seconds. Choose your preferred method:
+          <p className="font-body-lg section-subtitle">
+            Go 100% cable-free at ~5ms latency over Wi-Fi/Hotspot, or plug in a standard USB cable in under 30 seconds.
           </p>
         </div>
 
-        {/* Tab Switcher */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '40px' }}>
-          <div style={{ 
-            display: 'inline-flex', 
-            background: '#e2e8f0', 
-            padding: '4px', 
-            borderRadius: '12px',
-            gap: '4px',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            maxWidth: '100%'
-          }}>
+        {/* 3-Tab Switcher */}
+        <div className="guide-tabs-wrap">
+          <div className="guide-tabs-pill" role="tablist" aria-label="Connection methods">
             <button
-              onClick={() => setActiveGuide('direct_usb')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 22px',
-                borderRadius: '8px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '14px',
-                transition: 'all 0.2s ease',
-                background: activeGuide === 'direct_usb' ? '#ffffff' : 'transparent',
-                color: activeGuide === 'direct_usb' ? '#0078d4' : '#64748b',
-                boxShadow: activeGuide === 'direct_usb' ? '0 2px 8px rgba(0,0,0,0.08)' : 'none'
-              }}
+              type="button"
+              role="tab"
+              aria-selected={activeGuide === 'wifi_5ms'}
+              onClick={() => setActiveGuide('wifi_5ms')}
+              className={`guide-tab-btn ${activeGuide === 'wifi_5ms' ? 'active is-wifi' : ''}`}
             >
-              <Zap size={16} />
-              <span>Direct USB (No Setup Needed)</span>
-              <span style={{ 
-                background: '#10b981', 
-                color: '#ffffff', 
-                fontSize: '10.5px', 
-                fontWeight: 700, 
-                padding: '2px 7px', 
-                borderRadius: '999px',
-                marginLeft: '4px'
-              }}>
-                Easiest
-              </span>
+              <Wifi size={16} />
+              <span>5ms Wi-Fi Wireless (No Cable)</span>
+              <span className="guide-tab-chip chip-wifi">5ms Speed</span>
             </button>
 
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeGuide === 'direct_usb'}
+              onClick={() => setActiveGuide('direct_usb')}
+              className={`guide-tab-btn ${activeGuide === 'direct_usb' ? 'active' : ''}`}
+            >
+              <Zap size={16} />
+              <span>Direct USB (No Setup)</span>
+              <span className="guide-tab-chip chip-easy">Easiest</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeGuide === 'usb_debugging'}
               onClick={() => setActiveGuide('usb_debugging')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 22px',
-                borderRadius: '8px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '14px',
-                transition: 'all 0.2s ease',
-                background: activeGuide === 'usb_debugging' ? '#ffffff' : 'transparent',
-                color: activeGuide === 'usb_debugging' ? '#0078d4' : '#64748b',
-                boxShadow: activeGuide === 'usb_debugging' ? '0 2px 8px rgba(0,0,0,0.08)' : 'none'
-              }}
+              className={`guide-tab-btn ${activeGuide === 'usb_debugging' ? 'active' : ''}`}
             >
               <Terminal size={16} />
-              <span>With USB Debugging (ADB)</span>
+              <span>USB Debugging (ADB)</span>
             </button>
           </div>
         </div>
 
-        {/* METHOD 1: DIRECT USB */}
+        {/* METHOD 1: 5ms WI-FI WIRELESS */}
+        {activeGuide === 'wifi_5ms' && (
+          <div>
+            <div className="guide-steps-grid">
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num is-wifi">1</span>
+                  <Wifi size={24} className="text-emerald" />
+                </div>
+                <h3 className="guide-step-title">Join Same Wi-Fi or Hotspot</h3>
+                <p className="guide-step-desc">
+                  Connect your Android phone and Windows PC to the same <strong>5GHz Wi-Fi</strong> router — OR turn on your <strong>Phone Hotspot</strong> and connect your laptop to it.
+                </p>
+              </div>
+
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num is-wifi">2</span>
+                  <Search size={24} className="text-blue" />
+                </div>
+                <h3 className="guide-step-title">Tap &quot;Scan PCs&quot; in App</h3>
+                <p className="guide-step-desc">
+                  Open <strong>Locco Mirror</strong> on PC and Android. Switch to the <strong>Wi-Fi</strong> tab on your phone, tap <strong>Scan PCs</strong>, and select your computer automatically.
+                </p>
+              </div>
+
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num is-emerald">3</span>
+                  <Volume2 size={24} className="text-emerald" />
+                </div>
+                <h3 className="guide-step-title">Start 5ms Mirror + Audio</h3>
+                <p className="guide-step-desc">
+                  Tap <strong>Start Wi-Fi Mirror</strong>. Screen + <strong>48kHz zero-jitter game sound</strong> appear on PC in ~5ms, with auto landscape switch &amp; anti-freeze guard!
+                </p>
+              </div>
+            </div>
+
+            <div className="guide-tip-banner is-wifi">
+              <Info size={18} className="text-emerald" style={{ flexShrink: 0 }} />
+              <div>
+                <strong>Pro Wi-Fi Speed Tip:</strong> Use a <strong>5GHz Wi-Fi band</strong> or Windows Mobile Hotspot / Phone 5GHz Hotspot for rock-solid ~4.9–5.6ms latency with zero packet drops. Toggle <strong>Audio ON/OFF</strong> right inside the Android Wi-Fi tab anytime.
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* METHOD 2: DIRECT USB */}
         {activeGuide === 'direct_usb' && (
           <div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '24px' }}>
-              
-              {/* Step 1 */}
-              <div 
-                className="clean-card" 
-                style={{ 
-                  padding: '32px 26px', 
-                  background: '#ffffff', 
-                  borderRadius: '16px',
-                  boxShadow: '0 4px 20px -4px rgba(0,0,0,0.05)',
-                  border: '1px solid #e2e8f0'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                  <div style={{ 
-                    width: '42px', 
-                    height: '42px', 
-                    borderRadius: '10px', 
-                    background: '#eff6ff', 
-                    color: '#0078d4', 
-                    fontWeight: 800, 
-                    fontSize: '18px', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    border: '1px solid #bfdbfe'
-                  }}>
-                    1
-                  </div>
-                  <Cable size={24} color="#0078d4" />
+            <div className="guide-steps-grid">
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num">1</span>
+                  <Cable size={24} className="text-blue" />
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
-                  Plug in USB Cable
-                </h3>
-                <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  Connect your Android phone to your PC using a standard USB cable. No developer settings needed.
+                <h3 className="guide-step-title">Plug in USB Cable</h3>
+                <p className="guide-step-desc">
+                  Connect your Android phone to your PC using any good USB Type-C / data cable. No Developer Options or root required.
                 </p>
               </div>
 
-              {/* Step 2 */}
-              <div 
-                className="clean-card" 
-                style={{ 
-                  padding: '32px 26px', 
-                  background: '#ffffff', 
-                  borderRadius: '16px',
-                  boxShadow: '0 4px 20px -4px rgba(0,0,0,0.05)',
-                  border: '1px solid #e2e8f0'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                  <div style={{ 
-                    width: '42px', 
-                    height: '42px', 
-                    borderRadius: '10px', 
-                    background: '#eff6ff', 
-                    color: '#0078d4', 
-                    fontWeight: 800, 
-                    fontSize: '18px', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    border: '1px solid #bfdbfe'
-                  }}>
-                    2
-                  </div>
-                  <Smartphone size={24} color="#0078d4" />
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num">2</span>
+                  <Smartphone size={24} className="text-blue" />
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
-                  Tap "OK" on Phone
-                </h3>
-                <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  A prompt will appear: <em>"Open Locco Mirror with this accessory?"</em>. Check <strong>Always Allow</strong> and tap <strong>OK</strong>.
+                <h3 className="guide-step-title">Tap &quot;OK&quot; on Phone</h3>
+                <p className="guide-step-desc">
+                  Accept the prompt <em>&quot;Open Locco Mirror with this accessory?&quot;</em>, check <strong>Always Allow</strong>, and tap <strong>OK</strong>.
                 </p>
               </div>
 
-              {/* Step 3 */}
-              <div 
-                className="clean-card" 
-                style={{ 
-                  padding: '32px 26px', 
-                  background: '#ffffff', 
-                  borderRadius: '16px',
-                  boxShadow: '0 4px 20px -4px rgba(0,0,0,0.05)',
-                  border: '1px solid #e2e8f0'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                  <div style={{ 
-                    width: '42px', 
-                    height: '42px', 
-                    borderRadius: '10px', 
-                    background: '#ecfdf5', 
-                    color: '#10b981', 
-                    fontWeight: 800, 
-                    fontSize: '18px', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    border: '1px solid #a7f3d0'
-                  }}>
-                    3
-                  </div>
-                  <Monitor size={24} color="#10b981" />
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num is-emerald">3</span>
+                  <Monitor size={24} className="text-emerald" />
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
-                  Ready to Play!
-                </h3>
-                <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  Open Locco Mirror on your PC. Your phone screen and game sound will start streaming instantly at 60 FPS.
+                <h3 className="guide-step-title">Play &amp; Fast-Charge</h3>
+                <p className="guide-step-desc">
+                  Open Locco Mirror on PC. Enjoy up to <strong>4K 120 FPS</strong> video + stereo audio at &lt;10ms while your phone keeps charging!
                 </p>
               </div>
-
             </div>
 
-            {/* Simple Tip Banner */}
-            <div style={{ 
-              marginTop: '28px', 
-              background: '#f1f5f9', 
-              borderRadius: '12px', 
-              padding: '16px 20px', 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              border: '1px solid #e2e8f0'
-            }}>
-              <Info size={18} color="#0078d4" style={{ flexShrink: 0 }} />
-              <div style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.5 }}>
-                <strong style={{ color: '#0f172a' }}>Quick Phone Tip:</strong> If your phone is OnePlus, Oppo, Vivo, or Realme, make sure to turn on <strong style={{ color: '#0078d4' }}>"OTG Connection"</strong> in your phone Settings.
+            <div className="guide-tip-banner">
+              <Info size={18} className="text-blue" style={{ flexShrink: 0 }} />
+              <div>
+                <strong>Quick Phone Tip:</strong> On OnePlus, Oppo, Vivo, or Realme phones, enable <strong>&quot;OTG Connection&quot;</strong> in Android Settings so USB AOA connects immediately.
               </div>
             </div>
           </div>
         )}
 
-        {/* METHOD 2: USB DEBUGGING */}
+        {/* METHOD 3: USB DEBUGGING */}
         {activeGuide === 'usb_debugging' && (
           <div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '24px' }}>
-              
-              {/* Step 1 */}
-              <div 
-                className="clean-card" 
-                style={{ 
-                  padding: '32px 26px', 
-                  background: '#ffffff', 
-                  borderRadius: '16px',
-                  boxShadow: '0 4px 20px -4px rgba(0,0,0,0.05)',
-                  border: '1px solid #e2e8f0'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                  <div style={{ 
-                    width: '42px', 
-                    height: '42px', 
-                    borderRadius: '10px', 
-                    background: '#eff6ff', 
-                    color: '#0078d4', 
-                    fontWeight: 800, 
-                    fontSize: '18px', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    border: '1px solid #bfdbfe'
-                  }}>
-                    1
-                  </div>
-                  <Smartphone size={24} color="#0078d4" />
+            <div className="guide-steps-grid">
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num">1</span>
+                  <Smartphone size={24} className="text-blue" />
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
-                  Enable Developer Mode
-                </h3>
-                <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  Open phone <strong>Settings &gt; About Phone</strong> and tap <strong>Build Number 7 times</strong> until you see <em>"You are now a developer"</em>.
+                <h3 className="guide-step-title">Enable Developer Mode</h3>
+                <p className="guide-step-desc">
+                  Open phone <strong>Settings &gt; About Phone</strong> and tap <strong>Build Number 7 times</strong> until <em>&quot;You are now a developer&quot;</em> appears.
                 </p>
               </div>
 
-              {/* Step 2 */}
-              <div 
-                className="clean-card" 
-                style={{ 
-                  padding: '32px 26px', 
-                  background: '#ffffff', 
-                  borderRadius: '16px',
-                  boxShadow: '0 4px 20px -4px rgba(0,0,0,0.05)',
-                  border: '1px solid #e2e8f0'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                  <div style={{ 
-                    width: '42px', 
-                    height: '42px', 
-                    borderRadius: '10px', 
-                    background: '#eff6ff', 
-                    color: '#0078d4', 
-                    fontWeight: 800, 
-                    fontSize: '18px', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    border: '1px solid #bfdbfe'
-                  }}>
-                    2
-                  </div>
-                  <Terminal size={24} color="#0078d4" />
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num">2</span>
+                  <Terminal size={24} className="text-blue" />
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
-                  Turn ON USB Debugging
-                </h3>
-                <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  Go to <strong>Settings &gt; Developer Options</strong>, scroll down and toggle <strong>USB Debugging</strong> to ON.
+                <h3 className="guide-step-title">Turn ON USB Debugging</h3>
+                <p className="guide-step-desc">
+                  Go to <strong>Settings &gt; Developer Options</strong>, scroll down and toggle <strong>USB Debugging</strong> ON.
                 </p>
               </div>
 
-              {/* Step 3 */}
-              <div 
-                className="clean-card" 
-                style={{ 
-                  padding: '32px 26px', 
-                  background: '#ffffff', 
-                  borderRadius: '16px',
-                  boxShadow: '0 4px 20px -4px rgba(0,0,0,0.05)',
-                  border: '1px solid #e2e8f0'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                  <div style={{ 
-                    width: '42px', 
-                    height: '42px', 
-                    borderRadius: '10px', 
-                    background: '#ecfdf5', 
-                    color: '#10b981', 
-                    fontWeight: 800, 
-                    fontSize: '18px', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    border: '1px solid #a7f3d0'
-                  }}>
-                    3
-                  </div>
-                  <Monitor size={24} color="#10b981" />
+              <div className="guide-step-card">
+                <div className="guide-step-top">
+                  <span className="guide-step-num is-emerald">3</span>
+                  <Monitor size={24} className="text-emerald" />
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
-                  Connect & Start Mirror
-                </h3>
-                <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.6, margin: 0 }}>
-                  Connect your phone via USB, tap <strong>Always Allow</strong> on the phone popup, then open Locco Mirror on PC and click <strong>Start Mirror</strong>.
+                <h3 className="guide-step-title">Connect &amp; Start Mirror</h3>
+                <p className="guide-step-desc">
+                  Plug USB into PC, tap <strong>Always Allow</strong> on your phone RSA prompt, then open Locco Mirror and click <strong>Start Mirror</strong>.
                 </p>
               </div>
-
             </div>
 
-            {/* Simple Tip Banner */}
-            <div style={{ 
-              marginTop: '28px', 
-              background: '#f1f5f9', 
-              borderRadius: '12px', 
-              padding: '16px 20px', 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '12px',
-              border: '1px solid #e2e8f0'
-            }}>
-              <Info size={18} color="#0078d4" style={{ flexShrink: 0 }} />
-              <div style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.5 }}>
-                <strong style={{ color: '#0f172a' }}>Quick Phone Tip:</strong> When connecting the cable, set the USB mode on your phone to <strong style={{ color: '#0078d4' }}>"File Transfer / MTP"</strong> (not charging only).
+            <div className="guide-tip-banner">
+              <Info size={18} className="text-blue" style={{ flexShrink: 0 }} />
+              <div>
+                <strong>Quick Phone Tip:</strong> If your phone switches to &quot;Charging Only&quot;, select <strong>&quot;File Transfer / MTP&quot;</strong> in the USB notification shade.
               </div>
             </div>
           </div>
         )}
 
+        {/* Visual 2-Click SmartScreen Helper Strip */}
+        <div className="smartscreen-visual-strip">
+          <div className="smartscreen-strip-left">
+            <div className="smartscreen-badge">
+              <ShieldCheck size={15} />
+              <span>100% Clean &amp; Verified Installer</span>
+            </div>
+            <h3 className="smartscreen-title">First-Time Windows Launch? Takes 2 Clicks.</h3>
+            <p className="smartscreen-desc">
+              Because indie direct-download apps aren’t bought via Microsoft Store, Windows may ask once before first launch. Simply click <strong>More info</strong> → <strong>Run anyway</strong> to install safely in seconds.
+            </p>
+          </div>
+          <div className="smartscreen-shots">
+            <div className="smartscreen-shot-card">
+              <span className="shot-step-tag">Step 1: Click &quot;More info&quot;</span>
+              <img src="/images/install_step1_more_info.png" alt="Click More info on Windows SmartScreen dialog" />
+            </div>
+            <div className="smartscreen-shot-card">
+              <span className="shot-step-tag">Step 2: Click &quot;Run anyway&quot;</span>
+              <img src="/images/install_step2_run_anyway.png" alt="Click Run anyway to launch Locco Mirror installer" />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
+export default UserGuide;

@@ -1,89 +1,60 @@
-import React, { useState } from 'react';
-import confetti from 'canvas-confetti';
-import { trackDownload } from '../services/analyticsService';
-import { 
-  QrCode, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Copy, 
-  Check, 
+import React, { useState, useMemo } from 'react';
+import {
+  QrCode,
+  ShieldCheck,
+  CheckCircle2,
+  Copy,
+  Check,
   ArrowRight,
   Download,
   Sparkles,
   Smartphone,
-  Laptop
+  Laptop,
+  Wifi,
+  Usb,
+  BookOpen,
 } from 'lucide-react';
+import { WindowsIcon, AndroidIcon, AppleIcon } from './icons/PlatformIcons';
+import {
+  APP_VERSION,
+  DOWNLOAD_FILES,
+  detectClientOs,
+  getAbsoluteUrl,
+  triggerDownloadEffects,
+} from '../config/downloads';
 
-// Custom Windows 4-pane Icon
-function WindowsIcon({ size = 22, color = 'currentColor' }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
-      <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.949-1.801" />
-    </svg>
-  );
-}
-
-// Custom Android Robot Icon
-function AndroidIcon({ size = 22, color = 'currentColor' }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
-      <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.1 12 8.1c-1.8533 0-3.5902.3116-5.1374.8497L4.8403 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396" />
-    </svg>
-  );
-}
-
-// Custom Apple Icon
-function AppleIcon({ size = 22, color = 'currentColor' }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
-      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 1.01-2.85-.92.04-2.04.62-2.7 1.39-.58.67-1.09 1.74-1.02 2.78 1.03.08 2.08-.57 2.71-1.32" />
-    </svg>
-  );
-}
-
-export function DownloadCenter({ onOpenNotifyModal }) {
+export function DownloadCenter({ onOpenNotifyModal, onDownloadStarted }) {
   const [showQrCode, setShowQrCode] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [downloadToast, setDownloadToast] = useState(null);
 
-  // Exact file paths for direct download
-  const WINDOWS_EXE_URL = "/downloads/LoccoMirror_Setup_v1.0.9.exe";
-  const WINDOWS_ZIP_URL = "/downloads/LoccoMirror_Setup_v1.0.9.zip";
-  const ANDROID_APK_URL = "/downloads/LoccoMirror.apk";
-  const ANDROID_DIRECT_LINK = typeof window !== 'undefined' 
-    ? `${window.location.origin}/downloads/LoccoMirror.apk`
-    : "https://github.com/RaghavKainse/loccomirror/releases/download/v1.0.9/LoccoMirror.apk";
+  const clientOs = useMemo(() => detectClientOs(), []);
+  const { windowsExe, windowsZip, androidApk } = DOWNLOAD_FILES;
+  const androidDirectLink = getAbsoluteUrl(androidApk.url);
 
-  const handleDownload = (platform, filename, size) => {
-    trackDownload({ platform, fileName: filename, location: 'download_center' });
-    window.gtag?.('event', 'download_click', {
-      platform,
-      file_name: filename,
+  const handleDownload = (fileObj) => {
+    triggerDownloadEffects({
+      platform: fileObj.platform,
+      fileName: fileObj.fileName,
       location: 'download_center',
     });
 
-    confetti({
-      particleCount: 85,
-      spread: 75,
-      origin: { y: 0.65 },
-      colors: platform === 'windows' 
-        ? ['#0052d1', '#1769ff', '#ffffff', '#00d4ff'] 
-        : ['#10b981', '#34d399', '#ffffff', '#0052d1']
-    });
-
     setDownloadToast({
-      platform,
-      filename,
-      size,
+      platform: fileObj.platform,
+      filename: fileObj.fileName,
+      size: fileObj.sizeLabel,
     });
-
     setTimeout(() => {
       setDownloadToast(null);
     }, 6000);
+
+    if (onDownloadStarted) {
+      onDownloadStarted(fileObj);
+    }
   };
 
   const handleCopyLink = () => {
-    navigator.clipboard?.writeText(ANDROID_DIRECT_LINK);
+    navigator.clipboard?.writeText(androidDirectLink);
     setCopiedLink(true);
     setTimeout(() => {
       setCopiedLink(false);
@@ -97,13 +68,14 @@ export function DownloadCenter({ onOpenNotifyModal }) {
         <div className="section-header-center">
           <span className="section-pill-tag">
             <Sparkles size={14} className="tag-sparkle-icon" />
-            Official &amp; Digitally Verified Binaries
+            Official &amp; Digitally Verified Binaries (v{APP_VERSION})
           </span>
           <h2 className="font-headline-lg section-title">
-            Download Locco Mirror
+            Download Locco Mirror — Ready in Under 30 Seconds
           </h2>
           <p className="font-body-lg section-subtitle">
-            Direct high-speed installers for Windows PC and Android phone. Zero bloatware, 100% offline-capable, and hardware-accelerated.
+            Install the Windows PC app + Android APK to unlock both <strong>Plug &amp; Play Direct USB</strong> and{' '}
+            <strong>5ms Wi-Fi Mirroring with Zero-Jitter Audio</strong>.
           </p>
         </div>
 
@@ -119,8 +91,8 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                 {downloadToast.filename} ({downloadToast.size})
               </div>
             </div>
-            <button 
-              className="toast-close-btn" 
+            <button
+              className="toast-close-btn"
               onClick={() => setDownloadToast(null)}
               aria-label="Close notification"
             >
@@ -129,54 +101,66 @@ export function DownloadCenter({ onOpenNotifyModal }) {
           </div>
         )}
 
-        {/* DouWan Two-Column Container Card */}
+        {/* Two-Column Download Card */}
         <div className="douwan-main-card">
           <div className="douwan-layout-grid">
-            
-            {/* Left Column: Official App Icon & Brand Box */}
+            {/* Left Column: Official App Icon & Key Badges */}
             <div className="douwan-brand-column">
               <div className="douwan-app-box">
-                <img 
-                  src="/logo.png" 
-                  alt="Locco Mirror App Icon" 
-                  className="douwan-logo-image" 
+                <img
+                  src="/logo.png"
+                  alt="Locco Mirror App Icon"
+                  className="douwan-logo-image"
                 />
                 <div className="douwan-app-shine" />
               </div>
 
               <div className="douwan-brand-name">LOCCO MIRROR</div>
+              <span className="douwan-brand-version">v{APP_VERSION} • 100% Free</span>
 
-             
+              <div className="douwan-badge-list">
+                <div className="douwan-badge-item">
+                  <Wifi size={14} className="text-emerald" />
+                  <span>5ms Wi-Fi Engine</span>
+                </div>
+                <div className="douwan-badge-item">
+                  <Usb size={14} className="text-blue" />
+                  <span>Direct USB AOA 2.0</span>
+                </div>
+                <div className="douwan-badge-item">
+                  <ShieldCheck size={14} className="text-emerald" />
+                  <span>Zero Adware • Signed</span>
+                </div>
+              </div>
             </div>
 
             {/* Right Column: Platform Categories & Download Buttons */}
             <div className="douwan-platforms-column">
-              
               {/* CATEGORY 1: DESKTOP */}
               <div className="platform-category-block">
                 <div className="platform-category-header">
                   <div className="platform-category-title-group">
                     <Laptop size={18} className="category-title-icon" />
                     <h3 className="platform-category-title">
-                      Locco Mirror · Desktop (Receiver &amp; Controller)
+                      Step 1 · Desktop PC Client (Receiver, Controls &amp; Virtual Cam)
                     </h3>
                   </div>
                   <div className="platform-category-links">
-                    <a href="#install-guide" className="cat-link cat-link-accent">
-                      🛡️ Windows Install Guide
+                    <a href="#user-guide" className="cat-link cat-link-accent">
+                      SmartScreen Guide
                     </a>
                     <span className="cat-divider">|</span>
-                    <a href="#faq" className="cat-link">Connection Guide</a>
+                    <a href="#wifi-mirroring" className="cat-link">5ms Wi-Fi Details</a>
                   </div>
                 </div>
 
                 <div className="platform-buttons-row">
                   {/* Windows 64-bit Button (1-Click Signed .EXE) */}
                   <a
-                    href={WINDOWS_EXE_URL}
-                    download="LoccoMirror_Setup_v1.0.9.exe"
-                    onClick={() => handleDownload('windows', 'LoccoMirror_Setup_v1.0.9.exe', '13.8 MB')}
-                    className="douwan-platform-btn btn-windows"
+                    href={windowsExe.url}
+                    download={windowsExe.fileName}
+                    onClick={() => handleDownload(windowsExe)}
+                    className={`douwan-platform-btn btn-windows ${clientOs === 'windows' ? 'is-device-match' : ''}`}
                     title="Download Locco Mirror 1-Click Installer for Windows 11 / 10 (.exe)"
                   >
                     <div className="btn-icon-box">
@@ -184,10 +168,10 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                     </div>
                     <div className="btn-label-group">
                       <div className="btn-main-label">
-                        Windows 64-bit (.EXE) <span className="btn-version-pill">v1.0.9</span>
+                        Windows 64-bit (.EXE) <span className="btn-version-pill">v{APP_VERSION}</span>
                       </div>
                       <div className="btn-sub-label">
-                        1-Click Signed Setup • 13.8 MB •{' '}
+                        1-Click Signed Setup • {windowsExe.sizeLabel} •{' '}
                         <span style={{ textDecoration: 'underline' }}>Direct Install</span>
                       </div>
                     </div>
@@ -198,11 +182,11 @@ export function DownloadCenter({ onOpenNotifyModal }) {
 
                   {/* Windows .ZIP Alternative (For restricted networks) */}
                   <a
-                    href={WINDOWS_ZIP_URL}
-                    download="LoccoMirror_Setup_v1.0.9.zip"
-                    onClick={() => handleDownload('windows_zip', 'LoccoMirror_Setup_v1.0.9.zip', '13.3 MB')}
+                    href={windowsZip.url}
+                    download={windowsZip.fileName}
+                    onClick={() => handleDownload(windowsZip)}
                     className="douwan-platform-btn btn-macos"
-                    style={{ opacity: 0.92 }}
+                    style={{ opacity: 0.94 }}
                     title="Alternative compressed .ZIP package for corporate/school firewalls"
                   >
                     <div className="btn-icon-box">
@@ -213,7 +197,7 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                         Windows Archive (.ZIP) <span className="btn-version-pill">Alt</span>
                       </div>
                       <div className="btn-sub-label">
-                        13.3 MB • Same Signed Setup Inside ZIP
+                        {windowsZip.sizeLabel} • Same Signed Setup Inside ZIP
                       </div>
                     </div>
                     <div className="btn-download-action">
@@ -221,12 +205,22 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                     </div>
                   </a>
                 </div>
+
                 <div style={{ marginTop: '10px', fontSize: '12px', color: 'var(--on-surface-variant)' }}>
-                  💡 <strong>Tip:</strong> Install Windows app first — it can auto-push the Android app when you plug in USB, or download the APK below.{' '}
+                  💡 <strong>Tip:</strong> Install Windows app first — it supports <strong>5ms Wi-Fi Discovery</strong> right out of the box AND can auto-push the Android APK over USB.{' '}
                   <button
                     type="button"
                     onClick={() => onOpenNotifyModal && onOpenNotifyModal('macOS Universal')}
-                    style={{ background: 'none', border: 'none', padding: 0, color: '#0052d1', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', fontSize: '12px' }}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      padding: 0,
+                      color: '#0052d1',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      textDecoration: 'underline',
+                      fontSize: '12px',
+                    }}
                   >
                     Need macOS? Get notified →
                   </button>
@@ -239,13 +233,13 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                   <div className="platform-category-title-group">
                     <Smartphone size={18} className="category-title-icon" />
                     <h3 className="platform-category-title">
-                      Locco Mirror · Mobile Companion &amp; 4K Camera
+                      Step 2 · Android App (Required for 5ms Wi-Fi, USB &amp; 4K Camera)
                     </h3>
                   </div>
                   <div className="platform-category-links">
-                    <button 
+                    <button
                       type="button"
-                      onClick={() => setShowQrCode(!showQrCode)} 
+                      onClick={() => setShowQrCode(!showQrCode)}
                       className={`qr-toggle-btn ${showQrCode ? 'active' : ''}`}
                     >
                       <QrCode size={16} />
@@ -255,23 +249,23 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                 </div>
 
                 <div className="platform-buttons-row">
-                  {/* Android APK Button (DOWNLOADABLE) */}
+                  {/* Android APK Button */}
                   <a
-                    href={ANDROID_APK_URL}
-                    download="LoccoMirror.apk"
-                    onClick={() => handleDownload('android', 'LoccoMirror.apk', '14.2 MB')}
-                    className="douwan-platform-btn btn-android"
-                    title="Download Locco Mirror Android APK"
+                    href={androidApk.url}
+                    download={androidApk.fileName}
+                    onClick={() => handleDownload(androidApk)}
+                    className={`douwan-platform-btn btn-android ${clientOs === 'android' ? 'is-device-match' : ''}`}
+                    title="Download Locco Mirror Android APK (with 5ms Wi-Fi + USB AOA + 4K Cam)"
                   >
                     <div className="btn-icon-box">
                       <AndroidIcon size={24} color="#ffffff" />
                     </div>
                     <div className="btn-label-group">
                       <div className="btn-main-label">
-                        Android Apk <span className="btn-version-pill">v1.0.9</span>
+                        Android APK <span className="btn-version-pill">v{APP_VERSION}</span>
                       </div>
                       <div className="btn-sub-label">
-                        Direct APK (14.2 MB) • Android 6.0+
+                        5ms Wi-Fi + USB • {androidApk.sizeLabel} • Android 6.0+
                       </div>
                     </div>
                     <div className="btn-download-action">
@@ -308,7 +302,7 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                   <div className="douwan-qr-panel">
                     <div className="qr-image-wrapper">
                       <img
-                        src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(ANDROID_DIRECT_LINK)}`}
+                        src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(androidDirectLink)}`}
                         alt="Scan QR code to download Locco Mirror APK directly on phone"
                         className="qr-image"
                         width="110"
@@ -317,24 +311,25 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                     </div>
                     <div className="qr-info-content">
                       <div className="qr-title-row">
-                        <h4 className="qr-heading">Scan to Download on Phone</h4>
-                        <span className="qr-badge">Direct APK Link</span>
+                        <h4 className="qr-heading">Scan to Install Directly on Phone</h4>
+                        <span className="qr-badge">Direct v{APP_VERSION} APK</span>
                       </div>
                       <p className="qr-instructions">
-                        Point your mobile camera or Google Lens at this QR code to download <strong>LoccoMirror.apk</strong> directly onto your Android device without connecting cables first.
+                        Open your phone camera or Google Lens to scan and download <strong>LoccoMirror.apk</strong> directly — then connect over <strong>5ms Wi-Fi</strong> with zero cables!
                       </p>
                       <div className="qr-actions">
-                        <button 
-                          type="button" 
-                          onClick={handleCopyLink} 
+                        <button
+                          type="button"
+                          onClick={handleCopyLink}
                           className="qr-btn-action"
                         >
                           {copiedLink ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
                           <span>{copiedLink ? 'Link Copied to Clipboard!' : 'Copy Direct APK Link'}</span>
                         </button>
                         <a
-                          href={ANDROID_APK_URL}
-                          download="LoccoMirror.apk"
+                          href={androidApk.url}
+                          download={androidApk.fileName}
+                          onClick={() => handleDownload(androidApk)}
                           className="qr-btn-action link-only"
                         >
                           <Download size={14} />
@@ -345,11 +340,26 @@ export function DownloadCenter({ onOpenNotifyModal }) {
                   </div>
                 )}
               </div>
-
             </div>
           </div>
 
-         
+          {/* Bottom Driver & Compatibility Banner */}
+          <div className="douwan-bottom-banner">
+            <div className="banner-left-trust">
+              <ShieldCheck size={18} className="shield-trust-icon" />
+              <span className="trust-text">
+                Universal UsbDk drivers + 5ms Wi-Fi LAN discovery ready for Samsung, OnePlus, Realme, Xiaomi, Vivo &amp; Motorola.
+              </span>
+            </div>
+            <div className="banner-right-links">
+              <span className="trust-pill">5GHz Wi-Fi Ready</span>
+              <span className="trust-pill">Free Google Unwatermark</span>
+              <a href="#user-guide" className="instructions-link">
+                <span>Connection Guide</span>
+                <BookOpen size={14} />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -3,24 +3,24 @@ import React from 'react';
 export function StatBar() {
   const stats = [
     {
-      metric: '4K UHD',
-      title: 'Lossless High Definition',
-      description: 'True color passthrough at native resolution',
+      metric: '~5 ms',
+      title: 'Wi-Fi & USB Sync Speed',
+      description: 'Pro esports responsiveness with zero audio jitter',
     },
     {
       metric: '60~120 FPS',
-      title: 'Max Frame Rate',
-      description: 'Pro gaming grade motion fluidity',
+      title: 'Smooth Refresh Rate',
+      description: 'Silky motion fluidity with Direct3D 11 GPU decode',
     },
     {
-      metric: '< 10 ms',
-      title: 'Hardware Wired Latency',
-      description: 'Imperceptible real-time sync',
+      metric: '4K UHD',
+      title: 'Screen & 4K Webcam',
+      description: 'Mirror games or stream OBS camera in true detail',
     },
     {
-      metric: '128',
-      title: 'Simultaneous Devices',
-      description: 'Scalable matrix for batch testing & studios',
+      metric: '100% Free',
+      title: 'USB + Wi-Fi Included',
+      description: 'Zero paid VIP paywalls — free Google sign-in removes watermark',
     },
   ];
 

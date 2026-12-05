@@ -1,15 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export function Navbar({ onDownloadClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      setScrollProgress(Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)));
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
 
   const navLinks = [
-    { label: 'Locco', href: '#about' },
+    { label: '5ms Wi-Fi', href: '#wifi-mirroring', isHot: true },
     { label: 'Features', href: '#features' },
-    { label: 'Camera & Mirror', href: '#camera-features' },
-    { label: 'Install Guide', href: '#install-guide' },
-    { label: 'Performance', href: '#pricing' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Compare', href: '#compare' },
+    { label: 'Setup Guide', href: '#user-guide' },
+    { label: '4K Camera', href: '#camera-features' },
+    { label: 'FAQ', href: '#faq' },
     { label: 'Donate ❤️', href: '#support-work' },
   ];
 
@@ -24,10 +37,24 @@ export function Navbar({ onDownloadClick }) {
 
   return (
     <header className="navbar-root">
+      {/* Subtle Top Reading Progress Line */}
+      <div
+        className="navbar-scroll-progress"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
+
       <div className="container-max navbar-container">
         {/* Left: Brand Logo & Links */}
         <div className="navbar-left">
-          <a href="#" className="navbar-brand" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          <a
+            href="#"
+            className="navbar-brand"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
             <img src="/logo.png" alt="Locco Mirror Logo" className="navbar-logo-img" />
             <span className="navbar-logo-text">Locco Mirror</span>
           </a>
@@ -38,7 +65,7 @@ export function Navbar({ onDownloadClick }) {
               <a
                 key={link.label}
                 href={link.href}
-                className="navbar-link"
+                className={`navbar-link ${link.isHot ? 'is-nav-wifi' : ''}`}
                 onClick={(e) => handleLinkClick(e, link.href)}
               >
                 {link.label}
@@ -49,9 +76,6 @@ export function Navbar({ onDownloadClick }) {
 
         {/* Right: Actions */}
         <div className="navbar-right">
-         
-
-
           <a
             href="#download"
             className="navbar-cta-btn"
@@ -63,10 +87,8 @@ export function Navbar({ onDownloadClick }) {
               if (target) target.scrollIntoView({ behavior: 'smooth' });
             }}
           >
-            Download Free (64-bit)
+            Download Free (USB + Wi-Fi)
           </a>
-
-       
 
           {/* Mobile Hamburger Toggle */}
           <button

@@ -3,46 +3,46 @@ import React from 'react';
 export function PerformanceGrid() {
   const cards = [
     {
+      icon: 'wifi_tethering',
+      color: 'secondary',
+      title: 'Custom 5ms Wi-Fi Engine (WFV1+WFA1)',
+      badge: '~5ms Wireless',
+      desc: 'Low-latency hardware-paced wireless pipeline over 5GHz LAN or Hotspot — eliminates the 180ms lag of Miracast.',
+    },
+    {
       icon: 'high_density',
       color: 'primary',
       title: 'Native 4K UHD @ 120 FPS',
       badge: 'Ultra HD',
-      desc: 'Silky-smooth high-refresh rate screen mirroring with true color passthrough and zero frame drops.',
-    },
-    {
-      icon: 'verified',
-      color: 'primary',
-      title: 'Zero Watermark & No Time Limit',
-      badge: 'Unrestricted',
-      desc: 'Record, broadcast, and mirror without irritating overlay watermarks or artificial session caps.',
+      desc: 'Silky-smooth high-refresh rate mirroring with true color passthrough and clean GlFramePacer timing.',
     },
     {
       icon: 'usb',
       color: 'primary',
-      title: 'USB 3.2 Direct Wired & Fast Wireless',
-      badge: '<10ms',
-      desc: 'Plug-and-play instant hardware handshake or low-latency dual-band Wi-Fi connection.',
+      title: 'Direct USB AOA 2.0 + Fast Charge',
+      badge: '<10ms USB',
+      desc: 'Plug in any Type-C cable to charge your phone while gaming at 120 FPS with <2% PC CPU load.',
     },
     {
-      icon: 'keyboard',
+      icon: 'verified',
       color: 'primary',
-      title: 'Full Keyboard & Mouse Passthrough',
-      badge: 'Precision',
-      desc: 'Type into mobile apps, map keys, and navigate with desktop precision and clipboard sync.',
+      title: 'Zero Session Caps & Anti-Freeze',
+      badge: 'Unrestricted',
+      desc: 'Mirror non-stop for hours without time limits or 10-minute video drops thanks to WFK1 keyframe recovery.',
     },
     {
       icon: 'videocam',
       color: 'secondary',
-      title: 'Studio-Grade Virtual Camera',
-      badge: 'Studio Pro',
-      desc: 'Direct OBS Studio, Discord, and Zoom driver support without external capture cards.',
+      title: 'Studio-Grade 4K Virtual Camera',
+      badge: 'OBS Ready',
+      desc: 'Direct OBS Studio, Discord, and Zoom camera driver support without buying expensive capture cards.',
     },
     {
-      icon: 'bolt',
+      icon: 'dock_to_bottom',
       color: 'primary',
-      title: 'Simultaneous Fast-Charge & Multi-Cast',
-      badge: 'No Throttling',
-      desc: 'Mirror while powering your device without thermal throttling, supporting multi-device pipelines.',
+      title: 'Always-On-Top Player Controller',
+      badge: 'Full Control',
+      desc: 'Floating toolbar stays accessible on top for quick rotate, screenshot, audio mute, and fullscreen toggle.',
     },
   ];
 
@@ -53,10 +53,10 @@ export function PerformanceGrid() {
         <div className="section-header-center">
           <span className="section-pill-tag">Unmatched Performance</span>
           <h2 className="font-headline-lg section-title">
-            All Features Included — Full 4K 120 FPS
+            All Features Included Free — USB, 5ms Wi-Fi &amp; 4K 120 FPS
           </h2>
           <p className="font-body-lg section-subtitle">
-            Experience true uncompressed 4K streaming up to 120 frames per second with zero latency penalties and no watermarks.
+            Every feature unlocked without subscriptions or artificial paywalls. Sign in free with Google inside the app to remove the guest watermark.
           </p>
         </div>
 

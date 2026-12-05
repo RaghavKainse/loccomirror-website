@@ -2,19 +2,24 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { DualProductHighlight } from './components/DualProductHighlight';
 import { StatBar } from './components/StatBar';
+import { WifiShowcase } from './components/WifiShowcase';
+import { DualProductHighlight } from './components/DualProductHighlight';
 import { CoreFeatures } from './components/CoreFeatures';
 import { CameraCallout } from './components/CameraCallout';
+import { Architecture } from './components/Architecture';
 import { PerformanceGrid } from './components/PerformanceGrid';
-import { FaqAccordion } from './components/FaqAccordion';
-import { DownloadCenter } from './components/DownloadCenter';
+import { UserGuide } from './components/UserGuide';
 import { InstallGuide } from './components/InstallGuide';
+import { DownloadCenter } from './components/DownloadCenter';
+import { FaqAccordion } from './components/FaqAccordion';
 import { ContactSection } from './components/ContactSection';
 import { SupportSection } from './components/SupportSection';
 import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
 import { NotifyModal } from './components/NotifyModal';
+import { FloatingDownloadBar } from './components/FloatingDownloadBar';
+import { PostDownloadModal } from './components/PostDownloadModal';
 import { WebsiteAdminPanel } from './components/WebsiteAdminPanel';
 import { trackPageView } from './services/analyticsService';
 
@@ -32,6 +37,7 @@ export function App() {
     isOpen: false,
     platform: '',
   });
+  const [downloadedFileInfo, setDownloadedFileInfo] = useState(null);
 
   useEffect(() => {
     const syncRoute = () => setIsAdminRoute(checkIsAdminRoute());
@@ -83,58 +89,83 @@ export function App() {
     }));
   };
 
+  const handleDownloadStarted = (fileObj) => {
+    setDownloadedFileInfo(fileObj);
+  };
+
   if (isAdminRoute) {
     return <WebsiteAdminPanel onBackToSite={handleBackToSite} />;
   }
 
   return (
     <div className="app-root">
-      {/* 1. Header / Navigation */}
+      {/* 1. Header / Navigation + Reading Progress */}
       <Navbar onDownloadClick={() => {}} />
 
       {/* Main Content Sections */}
       <main className="app-main">
-        {/* 2. Hero Section with 4K Studio Simulator & Quick Specs */}
-        <Hero onOpenNotifyModal={handleOpenNotifyModal} />
+        {/* 2. Hero Section with Interactive USB / 5ms Wi-Fi / 4K Cam Studio Simulator */}
+        <Hero onDownloadStarted={handleDownloadStarted} />
 
-        {/* 3. Dual Product Highlight: Locco Screen Mirroring + Locco 4K Camera */}
-        <DualProductHighlight />
-
-        {/* 4. Stat Bar: 4K UHD, 120 FPS, <10ms, 128 Devices */}
+        {/* 3. Stat Bar: ~5ms Sync, 60~120 FPS, 4K UHD, 100% Free */}
         <StatBar />
 
-        {/* 5. Core Features Grid: 8 Feature Cards */}
+        {/* 4. Interactive 5ms Wi-Fi Wireless Engine Showcase & Benchmarks */}
+        <WifiShowcase onDownloadStarted={handleDownloadStarted} />
+
+        {/* 5. Dual Product Highlight: Locco Screen Mirroring (USB + Wi-Fi) + Locco 4K Camera */}
+        <DualProductHighlight />
+
+        {/* 6. Core Features Grid: 8 Feature Cards */}
         <CoreFeatures />
 
-        {/* 6. Locco Camera Engine Spotlight */}
+        {/* 7. Locco Camera Engine Spotlight */}
         <CameraCallout />
 
-        {/* 7. Unmatched Performance: 6 Capability Cards */}
+        {/* 8. Head-to-Head Comparison Matrix (Locco vs DouWan vs Scrcpy vs Miracast) */}
+        <Architecture onDownloadStarted={handleDownloadStarted} />
+
+        {/* 9. Unmatched Performance: 6 Capability Cards */}
         <PerformanceGrid />
 
-        {/* 8. Frequently Asked Questions */}
-        <FaqAccordion />
+        {/* 10. Interactive Setup Guide: 5ms Wi-Fi / Direct USB / ADB + Visual SmartScreen */}
+        <UserGuide />
 
-        {/* 9. Multi-Platform Download Center */}
-        <DownloadCenter onOpenNotifyModal={handleOpenNotifyModal} />
-
-        {/* 10. Windows Installation Guide (SmartScreen Bypass) */}
+        {/* 11. Video Installation Tutorial */}
         <InstallGuide />
 
-        {/* 11. Contact Us & Customer Support */}
+        {/* 12. Multi-Platform Download Center */}
+        <DownloadCenter
+          onOpenNotifyModal={handleOpenNotifyModal}
+          onDownloadStarted={handleDownloadStarted}
+        />
+
+        {/* 13. Frequently Asked Questions (Wi-Fi + USB + Audio + 4K Cam) */}
+        <FaqAccordion />
+
+        {/* 14. Contact Us & Customer Support */}
         <ContactSection />
 
-        {/* 12. Support Our Work / Donation Section */}
+        {/* 15. Support Our Work / Donation Section */}
         <SupportSection />
 
-        {/* 13. Gradient Call To Action Banner */}
-        <CtaBanner />
+        {/* 16. Bottom Gradient Call To Action Banner */}
+        <CtaBanner onDownloadStarted={handleDownloadStarted} />
       </main>
 
-      {/* 11. Footer */}
+      {/* Footer */}
       <Footer onOpenAdmin={handleOpenAdmin} />
 
-      {/* 12. Notification Modal for Coming Soon Platforms */}
+      {/* Sticky Bottom Quick-Download Dock (appears while scrolling) */}
+      <FloatingDownloadBar onDownloadStarted={handleDownloadStarted} />
+
+      {/* Guided Post-Download Assistant Modal */}
+      <PostDownloadModal
+        fileInfo={downloadedFileInfo}
+        onClose={() => setDownloadedFileInfo(null)}
+      />
+
+      {/* Notification Modal for Coming Soon Platforms */}
       <NotifyModal
         isOpen={notifyModal.isOpen}
         onClose={handleCloseNotifyModal}

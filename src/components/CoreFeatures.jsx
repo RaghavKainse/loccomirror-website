@@ -3,52 +3,52 @@ import React from 'react';
 export function CoreFeatures() {
   const features = [
     {
+      icon: 'wifi',
+      colorType: 'secondary',
+      title: '5ms Wi-Fi Wireless',
+      desc: 'Stream screen + 48kHz audio wirelessly at ~5ms speed with 1-tap auto PC scan or Phone Hotspot — no tangled cords.',
+    },
+    {
       icon: 'power',
       colorType: 'primary',
-      title: 'Plug & Play',
-      desc: 'Enjoy instantaneous mirroring by plugging in your standard phone charge cable. No complicated IP addresses.',
+      title: 'Plug & Play Direct USB',
+      desc: 'Or plug in your standard charging cable for rock-solid AOA hardware sync. Zero manual IP setup.',
     },
     {
       icon: 'security',
       colorType: 'primary',
-      title: 'No USB Debugging',
-      desc: 'Zero developer toggle required on Android devices. Keep your operating system secure, enterprise-safe, and uncompromised.',
+      title: 'No USB Debugging Needed',
+      desc: 'Zero Developer Options toggle required for Wi-Fi or Direct USB AOA. Safe for everyday and work phones.',
     },
     {
-      icon: 'battery_charging_full',
+      icon: 'volume_up',
       colorType: 'primary',
-      title: 'Charge & Cast',
-      desc: 'High-performance gaming with 2K/4K recording and device fast-charging at the same time without thermal throttling.',
-    },
-    {
-      icon: 'mouse',
-      colorType: 'primary',
-      title: 'Mouse & Keyboard',
-      desc: 'Control your phone with desktop precision. Type fast messages, browse apps, and map customized keys for mobile gaming.',
+      title: '48kHz Zero-Jitter Sound',
+      desc: 'Adaptive jitter guard delivers crystal-clear internal game audio straight to your PC headphones with no AUX wire.',
     },
     {
       icon: 'photo_camera',
       colorType: 'secondary',
       title: 'Phone as 4K Webcam',
-      desc: "Outperform expensive standalone webcams. Harness your smartphone's primary sensor with portrait mode depth.",
+      desc: 'Turn your front or rear camera into a clean OBS/Zoom/Discord 4K studio webcam with mirror & rotation controls.',
     },
     {
-      icon: 'volume_up',
+      icon: 'mouse',
       colorType: 'primary',
-      title: 'Audio Passthrough',
-      desc: 'Direct internal sound sync to PC headphones and audio interfaces with zero ground-loop buzz and zero AUX cords.',
+      title: 'Mouse & Keyboard Control',
+      desc: 'Type WhatsApp/chat messages with your PC keyboard, navigate smoothly, and map mobile keys cleanly.',
     },
     {
-      icon: 'hub',
+      icon: 'screen_rotation',
       colorType: 'primary',
-      title: 'Up to 128 Devices',
-      desc: 'Manage and automate huge phone farms simultaneously. Synchronize clicks and commands across the entire cluster.',
+      title: 'Instant Landscape Recovery',
+      desc: 'Switch from portrait lobby to full-screen landscape gameplay cleanly with zero blurry scratch artifacts or shrink.',
     },
     {
-      icon: 'live_tv',
+      icon: 'verified',
       colorType: 'primary',
-      title: 'OBS & Discord Ready',
-      desc: 'Direct hardware accelerated window capture and virtual media camera integration. Sign in free with Google to remove watermark.',
+      title: '10+ Hr Anti-Freeze Guard',
+      desc: 'WakeLock + WFK1 keyframe recovery keeps long gaming & live streams smooth without 10-minute video freezes.',
     },
   ];
 
@@ -59,10 +59,10 @@ export function CoreFeatures() {
         <div className="section-header-center">
           <span className="section-pill-tag">Built For Peak Efficiency</span>
           <h2 className="font-headline-lg section-title">
-            Features engineered for creators, gamers, and teams
+            Everything Gamers &amp; Creators Expect — USB + 5ms Wi-Fi Included Free
           </h2>
           <p className="font-body-lg section-subtitle">
-            Screen-casting, recording, peripheral control, and multi-device pipelines in one lightweight desktop client.
+            Screen mirroring, wireless zero-jitter audio, player dock controls, peripheral input, and 4K webcam in one tiny desktop + Android app.
           </p>
         </div>
 

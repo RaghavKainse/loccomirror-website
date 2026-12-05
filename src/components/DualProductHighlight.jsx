@@ -11,16 +11,16 @@ export function DualProductHighlight() {
         {/* Section Header */}
         <div className="section-header-center">
           <h2 className="font-headline-lg section-title">
-            All-in-One Phone Mirroring &amp; Webcam Solution
+            USB + 5ms Wi-Fi Mirroring &amp; 4K Studio Webcam — All in One App
           </h2>
           <p className="font-body-lg section-subtitle">
-            Engineered for creators, professional broadcasters, mobile gamers, and multi-device QA labs.
+            Play over a regular charging cable OR go 100% wireless at ~5ms latency. Engineered for mobile gamers, creators, and live streamers.
           </p>
         </div>
 
         {/* 2 Big Product Cards */}
         <div className="dual-product-grid">
-          {/* Card 1: Locco Screen Mirroring */}
+          {/* Card 1: Locco Screen Mirroring (USB + 5ms Wi-Fi) */}
           <div className="product-card">
             <div className="product-card-body">
               <div className="product-icon-wrap icon-primary">
@@ -28,30 +28,30 @@ export function DualProductHighlight() {
               </div>
 
               <div className="product-card-header">
-                <h3 className="font-headline-md product-title">Locco Screen Mirroring</h3>
-                <span className="product-pill pill-primary">Zero Lag</span>
+                <h3 className="font-headline-md product-title">Locco Screen Mirroring (USB &amp; Wi-Fi)</h3>
+                <span className="product-pill pill-primary">5ms Speed</span>
               </div>
 
               <p className="font-body-md product-desc">
-                A plug-and-play screen mirroring and recording suite. Mirror your iPhone, iPad, or Android phone to a Windows PC or Mac with a standard charging cable — no Wi-Fi, no hotspot, and zero developer options required.
+                Connect your Android phone to a Windows PC either wirelessly via our <strong>5ms Wi-Fi Engine</strong> (works on Wi-Fi router or Phone Hotspot) or with any standard USB cable — zero root and zero USB debugging needed.
               </p>
 
               <ul className="product-checklist">
                 <li>
                   <span className="material-symbols-outlined icon-20 check-primary">check_circle</span>
-                  <span>iOS &amp; Android, wired USB &amp; auto-discovery wireless</span>
+                  <span><strong>5ms Wi-Fi Wireless Mode</strong> with 1-tap auto PC LAN discovery</span>
                 </li>
                 <li>
                   <span className="material-symbols-outlined icon-20 check-primary">check_circle</span>
-                  <span>2K/4K Ultra HD at up to 120fps with wired latency &lt;10ms</span>
+                  <span>48kHz Zero-Jitter Stereo Game Sound synced cleanly over Wi-Fi &amp; USB</span>
                 </li>
                 <li>
                   <span className="material-symbols-outlined icon-20 check-primary">check_circle</span>
-                  <span>Simultaneous high-bitrate recording + phone fast-charging</span>
+                  <span>2K/4K Ultra HD up to 120 FPS + instant portrait/landscape rotation</span>
                 </li>
                 <li>
                   <span className="material-symbols-outlined icon-20 check-primary">check_circle</span>
-                  <span>Mirror and control up to 128 devices simultaneously</span>
+                  <span>Anti-Freeze WakeLock + WFK1 keyframe recovery for 10+ hr sessions</span>
                 </li>
               </ul>
             </div>
@@ -59,11 +59,11 @@ export function DualProductHighlight() {
             <div className="product-card-footer">
               <span className="product-footer-note">100% Free Forever • No Watermark with Free Account</span>
               <a
-                href="#features"
+                href="#wifi-mirroring"
                 className="product-footer-link link-primary"
-                onClick={(e) => { e.preventDefault(); scrollTo('#features'); }}
+                onClick={(e) => { e.preventDefault(); scrollTo('#wifi-mirroring'); }}
               >
-                Explore Mirroring →
+                Explore 5ms Wi-Fi →
               </a>
             </div>
           </div>
@@ -81,17 +81,17 @@ export function DualProductHighlight() {
               </div>
 
               <p className="font-body-md product-desc">
-                Transform your smartphone’s high-end multi-lens sensor array into a pristine 4K PC webcam. Delivers razor-sharp optical depth, front/rear lens switching, and hardware-accelerated H.265 compression.
+                Transform your smartphone’s high-end multi-lens sensor array into a pristine 4K PC webcam. Delivers razor-sharp optical depth, front/rear lens switching, and hardware-accelerated encoding.
               </p>
 
               <ul className="product-checklist">
                 <li>
                   <span className="material-symbols-outlined icon-20 check-secondary">check_circle</span>
-                  <span>4K/60fps with H.265 low-latency encoding</span>
+                  <span>4K/60fps with H.264/H.265 low-latency local streaming</span>
                 </li>
                 <li>
                   <span className="material-symbols-outlined icon-20 check-secondary">check_circle</span>
-                  <span>Instant plug-and-play driver recognized across all apps</span>
+                  <span>Instant plug-and-play virtual camera driver across all apps</span>
                 </li>
                 <li>
                   <span className="material-symbols-outlined icon-20 check-secondary">check_circle</span>
@@ -99,7 +99,7 @@ export function DualProductHighlight() {
                 </li>
                 <li>
                   <span className="material-symbols-outlined icon-20 check-secondary">check_circle</span>
-                  <span>100% direct local transmission — video never hits the cloud</span>
+                  <span>100% private local transmission — video never hits any cloud server</span>
                 </li>
               </ul>
             </div>
