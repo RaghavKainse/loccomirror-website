@@ -28,7 +28,7 @@ function getVisitorId() {
 
 function getVersionFromFile(fileName = '') {
   const m = String(fileName).match(/v?(\d+\.\d+\.\d+)/i);
-  return m ? m[1] : '1.0.9';
+  return m ? m[1] : '1.1.0';
 }
 
 export function trackWebsiteEvent(payload) {

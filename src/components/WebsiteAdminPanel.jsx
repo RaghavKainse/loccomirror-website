@@ -504,7 +504,7 @@ export function WebsiteAdminPanel({ onBackToSite }) {
                           <span className={`wadmin-badge ${badge.cls}`}>{badge.label}</span>
                         </td>
                         <td style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5 }}>
-                          {row.fileName || `v${row.version || '1.0.9'}`}
+                          {row.fileName || `v${row.version || '1.1.0'}`}
                         </td>
                         <td>{formatLocationLabel(row.location)}</td>
                         <td>

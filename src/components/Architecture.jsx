@@ -90,7 +90,7 @@ export function Architecture({ onDownloadStarted }) {
                   <th>Feature / Capability</th>
                   <th className="col-locco-head">
                     <div className="col-locco-head-inner">
-                      <span>Locco Mirror (v1.0.9)</span>
+                      <span>Locco Mirror (v1.1.0)</span>
                       <span className="col-best-badge">FREE &amp; FASTEST</span>
                     </div>
                   </th>

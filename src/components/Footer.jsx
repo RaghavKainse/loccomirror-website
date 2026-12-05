@@ -15,7 +15,7 @@ export function Footer({ onOpenAdmin }) {
             <div className="footer-brand-header">
               <img src="/logo.png" alt="Locco Mirror Logo" className="footer-logo-img" />
               <span className="font-headline-sm footer-logo-text">Locco Mirror</span>
-              <span className="navbar-badge">v1.0.9</span>
+              <span className="navbar-badge">v1.1.0</span>
             </div>
             <p className="font-body-sm footer-brand-desc">
               Ultra-low latency screen mirroring, remote control, and camera virtualization tool built for power users and creators.
@@ -64,11 +64,11 @@ export function Footer({ onOpenAdmin }) {
             <ul className="footer-link-list">
               <li>
                 <a
-                  href="/downloads/LoccoMirror_Setup_v1.0.9.exe"
-                  download="LoccoMirror_Setup_v1.0.9.exe"
+                  href="/downloads/LoccoMirror_Setup_v1.1.0.exe"
+                  download="LoccoMirror_Setup_v1.1.0.exe"
                   title="Download Locco Mirror 1-Click Windows Installer (.exe)"
                   onClick={() => {
-                    trackDownload({ platform: 'windows', fileName: 'LoccoMirror_Setup_v1.0.9.exe', location: 'footer' });
+                    trackDownload({ platform: 'windows', fileName: 'LoccoMirror_Setup_v1.1.0.exe', location: 'footer' });
                     window.gtag?.('event', 'download_click', { platform: 'windows_exe', location: 'footer' });
                   }}
                 >
@@ -77,11 +77,11 @@ export function Footer({ onOpenAdmin }) {
               </li>
               <li>
                 <a
-                  href="/downloads/LoccoMirror_Setup_v1.0.9.zip"
-                  download="LoccoMirror_Setup_v1.0.9.zip"
+                  href="/downloads/LoccoMirror_Setup_v1.1.0.zip"
+                  download="LoccoMirror_Setup_v1.1.0.zip"
                   title="Download Locco Mirror Portable Archive (.zip)"
                   onClick={() => {
-                    trackDownload({ platform: 'windows_zip', fileName: 'LoccoMirror_Setup_v1.0.9.zip', location: 'footer' });
+                    trackDownload({ platform: 'windows_zip', fileName: 'LoccoMirror_Setup_v1.1.0.zip', location: 'footer' });
                     window.gtag?.('event', 'download_click', { platform: 'windows_zip', location: 'footer' });
                   }}
                 >
@@ -103,7 +103,7 @@ export function Footer({ onOpenAdmin }) {
                     window.gtag?.('event', 'download_click', { platform: 'android_apk', location: 'footer' });
                   }}
                 >
-                  Android APK (v1.0.9)
+                  Android APK (v1.1.0)
                 </a>
               </li>
               <li>
