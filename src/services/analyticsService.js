@@ -121,3 +121,4 @@ export async function fetchWebsiteAnalytics({ passcode = '', range = '30d' } = {
 
   throw new Error(lastError);
 }
+
